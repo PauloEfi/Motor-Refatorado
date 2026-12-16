@@ -7,3 +7,4 @@ simcore/coverage.out
 
 /audit.log
 /simcore/coverage.out
+/audit_report.json

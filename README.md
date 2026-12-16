@@ -32,3 +32,7 @@ Siga para leste. As marcas vermelhas no mapa indicam guardiões vivos. Os losang
 Três bandeiras (x = 1000, 2350 e 3800). A primeira passagem cura, concede um elixir e salva a sessão. Depois de morrer (o herói fica escuro), `R` volta à última bandeira: inimigos, XP e itens retornam ao estado salvo. Sem bandeira ativada, ou depois da vitória, `R` começa de novo. A sessão salva vale só enquanto o jogo está aberto.
 
 No snapshot, cada bandeira é uma entidade extra ao final (estado 13, `VX`/`VY` = tamanho, `HP` = 1 se ativada). O layout de 32 bytes não mudou.
+
+## Auditoria
+
+`python3 audit.py` roda os quality gates e grava `audit.log` e `audit_report.json`. Saída 0 = aprovado, 1 = reprovado, 2 = incompleto.
