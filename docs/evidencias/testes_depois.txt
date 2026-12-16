@@ -1,0 +1,34 @@
+=== RUN   TestGlobalWorldOnlyInFacade
+--- PASS: TestGlobalWorldOnlyInFacade (0.01s)
+=== RUN   TestGiftIsIdempotent
+--- PASS: TestGiftIsIdempotent (0.00s)
+=== RUN   TestCharacterization
+--- PASS: TestCharacterization (5.95s)
+=== RUN   TestComboAirAndCoyote
+--- PASS: TestComboAirAndCoyote (0.00s)
+=== RUN   TestEvadeCancel
+--- PASS: TestEvadeCancel (0.00s)
+=== RUN   TestGuardBufferAndCounter
+--- PASS: TestGuardBufferAndCounter (0.00s)
+=== RUN   TestPressureAndLaunch
+--- PASS: TestPressureAndLaunch (0.00s)
+=== RUN   TestSnapshotABILayout
+--- PASS: TestSnapshotABILayout (0.00s)
+=== RUN   TestZeroAllocHotPath
+--- PASS: TestZeroAllocHotPath (0.01s)
+=== RUN   TestParryTriggersStunAndHitstop
+--- PASS: TestParryTriggersStunAndHitstop (0.00s)
+=== RUN   TestAscendVerticalTraversal
+--- PASS: TestAscendVerticalTraversal (0.00s)
+=== RUN   TestMovementStatesAndAnimationFrames
+--- PASS: TestMovementStatesAndAnimationFrames (0.00s)
+=== RUN   TestCompleteJourney
+--- PASS: TestCompleteJourney (0.02s)
+=== RUN   TestPauseAndGifts
+--- PASS: TestPauseAndGifts (0.00s)
+=== RUN   TestEnemyKillsAndRestart
+--- PASS: TestEnemyKillsAndRestart (0.01s)
+=== RUN   TestElixirOnce
+--- PASS: TestElixirOnce (0.00s)
+PASS
+ok  	poliglota-25d/simcore	7.029s
