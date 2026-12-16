@@ -25,7 +25,7 @@ Siga para leste. As marcas vermelhas no mapa indicam guardiões vivos. Os losang
 - Snapshot 32 bytes. Índice 16 para Remy. Índices 23 e 24 para NPCs. Índice 25 reservado para a interface, sem envio direto à GPU. Estados da interface 0 jogo, 1 inventário, 2 e 3 conversas, 4 derrota, 5 vitória, 6 cinema.
 - Renderer lógico 1280×720, duas chamadas de desenho, parallax 1/(1+0,008z), ciclo de cor por posição, sombras e partículas instanciadas. Áudio procedural a 48 kHz mono. Os quatro GLBs contêm cartões de sprites com chaves STEP. No Blender, use a vista frontal e o editor de ações. A execução do jogo usa PNGs diretamente.
 - Para repetir medições de 1200 ticks, execute `REMY_DEMO=cine ./Jogar.sh`, `REMY_DEMO=battle ./Jogar.sh` ou `REMY_DEMO=menu ./Jogar.sh`. Os FPS incluem a inicialização do processo gráfico. A média não mede os piores tempos de quadro.
-- Referência técnica de linguagem visual híbrida [Acquire e Square Enix com Unreal Engine](https://www.unrealengine.com/spotlights/octopath-traveler-s-hd-2d-art-style-and-story-make-for-a-jrpg-dream-come-true). Os recursos deste pacote são procedurais. O plano frontal limita a rotação da câmera em torno dos personagens.
+- Referência técnica de linguagem visual híbrida Acquire e Square Enix com Unreal Engine. Os recursos deste pacote são procedurais. O plano frontal limita a rotação da câmera em torno dos personagens.
 
 ## Checkpoints
 
