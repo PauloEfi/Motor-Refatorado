@@ -11,7 +11,9 @@ fn main() {
     println!("cargo:rustc-link-lib=dylib=simcore");
 
     #[cfg(target_os = "linux")]
-    println!("cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/../../../build:$ORIGIN/../../../../build:$ORIGIN");
+    println!(
+        "cargo:rustc-link-arg=-Wl,-rpath,$ORIGIN/../../../build:$ORIGIN/../../../../build:$ORIGIN"
+    );
 
     #[cfg(target_os = "macos")]
     println!("cargo:rustc-link-arg=-Wl,-rpath,{}", build_dir.display());
