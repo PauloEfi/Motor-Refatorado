@@ -9,6 +9,7 @@ pub const INPUT_JUMP: u32 = 1 << 2;
 pub const INPUT_PARRY: u32 = 1 << 3;
 pub const INPUT_ASCEND: u32 = 1 << 4;
 pub const INPUT_ATTACK: u32 = 1 << 5;
+pub const INPUT_RESTART: u32 = 1 << 10;
 
 pub const FLAG_ACTIVE: u32 = 1 << 2;
 pub const FLAG_IS_ENEMY: u32 = 1 << 3;

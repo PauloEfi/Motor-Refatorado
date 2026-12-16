@@ -2,7 +2,6 @@ package main
 
 // buildLevel posiciona cenário, plataformas, inimigos, aliados e jogador.
 func buildLevel(e *Entities) {
-	e.Count = TotalEnts
 	for i := int32(0); i < 10; i++ {
 		e.X[i], e.Y[i], e.Z[i] = float32(i)*445+50, 175+float32(i%3)*54, 145
 		e.VX[i], e.VY[i] = 240, 300
@@ -38,4 +37,5 @@ func buildLevel(e *Entities) {
 	e.X[PlayerIdx], e.Y[PlayerIdx], e.Z[PlayerIdx] = 140, 532, 0
 	e.HP[PlayerIdx] = 100
 	e.Flags[PlayerIdx] = FlagActive | FlagFacingRight
+	buildCheckpoints(e)
 }

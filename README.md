@@ -26,3 +26,9 @@ Siga para leste. As marcas vermelhas no mapa indicam guardiões vivos. Os losang
 - Renderer lógico 1280×720, duas chamadas de desenho, parallax 1/(1+0,008z), ciclo de cor por posição, sombras e partículas instanciadas. Áudio procedural a 48 kHz mono. Os quatro GLBs contêm cartões de sprites com chaves STEP. No Blender, use a vista frontal e o editor de ações. A execução do jogo usa PNGs diretamente.
 - Para repetir medições de 1200 ticks, execute `REMY_DEMO=cine ./Jogar.sh`, `REMY_DEMO=battle ./Jogar.sh` ou `REMY_DEMO=menu ./Jogar.sh`. Os FPS incluem a inicialização do processo gráfico. A média não mede os piores tempos de quadro.
 - Referência técnica de linguagem visual híbrida [Acquire e Square Enix com Unreal Engine](https://www.unrealengine.com/spotlights/octopath-traveler-s-hd-2d-art-style-and-story-make-for-a-jrpg-dream-come-true). Os recursos deste pacote são procedurais. O plano frontal limita a rotação da câmera em torno dos personagens.
+
+## Checkpoints
+
+Três bandeiras (x = 1000, 2350 e 3800). A primeira passagem cura, concede um elixir e salva a sessão. Depois de morrer (o herói fica escuro), `R` volta à última bandeira: inimigos, XP e itens retornam ao estado salvo. Sem bandeira ativada, ou depois da vitória, `R` começa de novo. A sessão salva vale só enquanto o jogo está aberto.
+
+No snapshot, cada bandeira é uma entidade extra ao final (estado 13, `VX`/`VY` = tamanho, `HP` = 1 se ativada). O layout de 32 bytes não mudou.

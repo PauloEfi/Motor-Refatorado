@@ -5,6 +5,7 @@ const PLAYER: usize = 16;
 const DT: f64 = 1.0 / 60.0;
 const MAX_CATCHUP: usize = 5;
 const PLATFORM: u32 = 10;
+const CHECKPOINT: u32 = 13;
 const VERTICES: usize = MAX_ENTITIES * 6;
 
 #[repr(C)]
@@ -21,7 +22,8 @@ pub struct World {
     clock: Option<Instant>,
     accumulator: f64,
     input: u32,
-    pending_jump: bool,
+    /// Toques curtos (salto, reinício) retidos até o próximo tick.
+    pending: u32,
     ticks: u64,
     dropped: u64,
     pipeline: wgpu::RenderPipeline,
@@ -88,7 +90,7 @@ impl World {
             clock: None,
             accumulator: 0.,
             input: 0,
-            pending_jump: false,
+            pending: 0,
             ticks: 1,
             dropped: 0,
             pipeline,
@@ -116,8 +118,8 @@ impl World {
     }
     pub fn key(&mut self, bit: u32, down: bool) {
         if down {
-            if bit == ffi::INPUT_JUMP && self.input & bit == 0 {
-                self.pending_jump = true;
+            if self.input & bit == 0 {
+                self.pending |= bit & (ffi::INPUT_JUMP | ffi::INPUT_RESTART);
             }
             self.input |= bit;
         } else {
@@ -126,7 +128,7 @@ impl World {
     }
     pub fn clear_input(&mut self) {
         self.input = 0;
-        self.pending_jump = false;
+        self.pending = 0;
     }
     pub fn update(&mut self, queue: &wgpu::Queue, now: Instant, aspect: f32) {
         if let Some(last) = self.clock.replace(now) {
@@ -143,14 +145,9 @@ impl World {
                     0
                 }
             } else {
-                self.input
-                    | if self.pending_jump {
-                        ffi::INPUT_JUMP
-                    } else {
-                        0
-                    }
+                self.input | self.pending
             };
-            self.pending_jump = false;
+            self.pending = 0;
             self.previous = self.current;
             let n = Self::step(mask, &mut self.current);
             assert_eq!(n, self.count, "CONVERGENCE_COUNT_CHANGED");
@@ -189,6 +186,30 @@ impl World {
                 );
             }
         }
+        // Bandeiras: cinza antes de ativar, amarela depois.
+        for s in &self.current[..self.count] {
+            if s.state == CHECKPOINT {
+                let color = if s.hp == 1 {
+                    [0.95, 0.75, 0.10]
+                } else {
+                    [0.35, 0.35, 0.38]
+                };
+                Self::rect(
+                    &mut self.vertices,
+                    [s.x, s.y, 4., s.vy],
+                    camera,
+                    width,
+                    color,
+                );
+                Self::rect(
+                    &mut self.vertices,
+                    [s.x, s.y, 36., 24.],
+                    camera,
+                    width,
+                    color,
+                );
+            }
+        }
         for (i, s) in self.current[..self.count].iter().enumerate() {
             if i != PLAYER
                 && s.flags & (ffi::FLAG_ACTIVE | ffi::FLAG_IS_ENEMY)
@@ -208,7 +229,12 @@ impl World {
             [px, py, 28., 48.],
             camera,
             width,
-            [0.1, 0.85, 0.65],
+            // Jogador caído fica escuro: aperte R.
+            if p.hp > 0 {
+                [0.1, 0.85, 0.65]
+            } else {
+                [0.05, 0.12, 0.10]
+            },
         );
         queue.write_buffer(&self.buffer, 0, bytemuck::cast_slice(&self.vertices));
     }

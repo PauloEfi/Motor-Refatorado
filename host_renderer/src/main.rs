@@ -251,6 +251,7 @@ fn main() {
                                 PhysicalKey::Code(KeyCode::ArrowLeft) => ffi::INPUT_LEFT,
                                 PhysicalKey::Code(KeyCode::ArrowRight) => ffi::INPUT_RIGHT,
                                 PhysicalKey::Code(KeyCode::ArrowUp) => ffi::INPUT_JUMP,
+                                PhysicalKey::Code(KeyCode::KeyR) => ffi::INPUT_RESTART,
                                 _ => 0,
                             };
                             if bit != 0 {

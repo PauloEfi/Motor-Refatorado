@@ -35,6 +35,7 @@ const (
 	StatePlatform       uint32 = 10
 	StatePillar         uint32 = 11
 	StateTower          uint32 = 12
+	StateCheckpoint     uint32 = 13
 
 	// Flags (bits 8..9 armazenam o índice de animação 0..3)
 	FlagFacingRight uint32 = 1 << 0

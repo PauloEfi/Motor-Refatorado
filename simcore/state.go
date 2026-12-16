@@ -51,6 +51,7 @@ type WorldState struct {
 	Progress
 	Session
 	Clock
+	Checkpoints
 	PrevInput uint32
 	fight     combat
 }

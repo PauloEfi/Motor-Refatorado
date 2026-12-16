@@ -12,6 +12,9 @@ import (
 // devolvidos pela ABI) para detectar qualquer mudança causada pela refatoração.
 // Hashes gravados a partir do código ORIGINAL, em linux/amd64.
 func traceHash(seed int64, ticks int, mode string) string {
+	// Sem checkpoints o jogo deve ser idêntico ao original.
+	defer func(xs []float32) { checkpointXs = xs }(checkpointXs)
+	checkpointXs = nil
 	InitCore()
 	r := rand.New(rand.NewSource(seed))
 	h := sha256.New()
